@@ -1,5 +1,49 @@
-
 return {
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    lazy = false,
+    priority = 1000,
+
+    opts = {
+      flavour = "mocha",
+      transparent_background = true,
+      term_colors = true,
+      styles = {
+        comments = { "italic" },
+        keywords = { "italic" },
+        functions = {},
+        variables = {},
+      },
+      custom_highlights = function(colors)
+        return {
+          Normal = { bg = "NONE" },
+          NormalNC = { bg = "NONE" },
+          NormalFloat = { bg = "NONE" },
+          FloatBorder = { bg = "NONE" },
+          SignColumn = { bg = "NONE" },
+          EndOfBuffer = { bg = "NONE" },
+          FoldColumn = { bg = "NONE" },
+          Pmenu = { bg = "NONE" },
+          PmenuSel = { bg = "NONE" },
+          StatusLine = { bg = "NONE" },
+          StatusLineNC = { bg = "NONE" },
+          WinBar = { bg = "NONE" },
+          WinBarNC = { bg = "NONE" },
+          TabLine = { bg = "NONE" },
+          TabLineFill = { bg = "NONE" },
+          TabLineSel = { bg = "NONE" },
+        }
+      end,
+    },
+
+    config = function(_, opts)
+      require("catppuccin").setup(opts)
+      vim.cmd.colorscheme("catppuccin")
+    end,
+  },
+
+  --[[
   {
     "tiagovla/tokyodark.nvim",
     lazy = false,
@@ -53,6 +97,5 @@ return {
       vim.cmd.colorscheme("tokyodark")
     end,
   },
+  --]]
 }
-
-

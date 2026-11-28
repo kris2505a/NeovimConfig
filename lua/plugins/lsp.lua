@@ -12,10 +12,9 @@ return {
 
     vim.lsp.config("clangd", {
       cmd = {
-        "/mnt/c/Program Files/LLVM/bin/clangd.exe",
+        "clangd.exe",
         "--function-arg-placeholders=0",
         "--header-insertion=never",
-        "--path-mappings=/mnt/c/Users/Krishna/Projects/vanmam=/C:/Users/Krishna/Projects/vanmam",
       }
     })
     vim.lsp.config("marksman", {})
